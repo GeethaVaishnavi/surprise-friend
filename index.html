@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Special Surprise</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(120deg,#ff9a9e,#fad0c4);
+text-align:center;
+color:white;
+}
+
+/* sections */
+
+.section{
+display:none;
+min-height:100vh;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+padding:30px;
+}
+
+.active{
+display:flex;
+}
+
+/* button */
+
+button{
+padding:15px 30px;
+font-size:18px;
+border:none;
+border-radius:25px;
+background:#ff4081;
+color:white;
+cursor:pointer;
+margin-top:20px;
+}
+
+/* loading */
+
+#loading{
+font-size:35px;
+animation:blink 1s infinite;
+}
+
+@keyframes blink{
+0%{opacity:1}
+50%{opacity:0.5}
+100%{opacity:1}
+}
+
+/* cards */
+
+#cards{
+display: flex;
+flex-wrap:wrap;
+justify-content: center;
+gap:20px;
+max-width: 900px;
+margin: auto;
+}
+
+.card{
+width:200px;
+height:120px;
+margin: 10px;
+perspective:1000px;
+}
+
+.inner{
+position:relative;
+width:100%;
+height:100%;
+transition:transform 0.8s;
+transform-style:preserve-3d;
+}
+
+.card:hover .inner{
+transform:rotateY(180deg);
+}
+
+.front,.back{
+position:absolute;
+width:100%;
+height:100%;
+backface-visibility:hidden;
+border-radius:10px;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:10px;
+}
+
+.front{
+background:white;
+color:#ff4081;
+}
+
+.back{
+background:#ff4081;
+transform:rotateY(180deg);
+}
+
+/* final page */
+
+#final h1{
+font-size:45px;
+}
+
+#final p{
+font-size:28px;
+margin-top:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+
+<div id="intro" class="section active">
+
+<p>
+Hey 😊 <br><br>
+
+Meku oka small surprise ready chesa…  
+Direct ga cheppalani anipinchaledu...konchem special ga undali anukunna... <br><br>
+  
+Konchem wait cheyandii… appudu meeku oka cute surprise kanipistundi 🎁 <br><br>
+
+Hope it makes you smile.  
+Start chesi chudandi… waiting for your reaction 😄
+</p>
+
+<button onclick="startSurprise()">Start Surprise</button>
+
+</div>
+
+
+<!-- LOADING -->
+
+<div id="loadingSection" class="section">
+
+<div id="loading">⏳ Preparing Surprise...</div>
+
+</div>
+
+
+<!-- TITLE -->
+
+<div id="titleSection" class="section">
+
+<h2>50 Reasons Why You Are The Best 💖</h2>
+
+<button onclick="showCards()">Start</button>
+
+</div>
+
+
+<!-- CARDS -->
+
+<div id="cardsSection" class="section">
+
+<div id="cards"></div>
+
+<button onclick="showFinal()">See Final Message</button>
+
+</div>
+
+
+<!-- FINAL MESSAGE -->
+
+<div id="final" class="section">
+
+<h1>💖 You're an amazing person 💖</h1>
+
+<p>
+I'm lucky to have you in my life.
+</p>
+
+</div>
+
+
+<script>
+
+var reasons=[
+
+"You always make me smile",
+"You are kind",
+"You support me",
+"You understand me",
+"You make life fun",
+"You inspire me",
+"You care about others",
+"You motivate me",
+"You are thoughtful",
+"You are amazing",
+"You are good advisor",
+"You are loyal",
+"You are supportive",
+"You are funny",
+"You are special",
+"You are strong",
+"You are smart",
+"You are helpful",
+"You are creative",
+"You are brave",
+"You make memories special",
+"You respect everyone",
+"You spread happiness",
+"You are cheerful",
+"You are sweet",
+"You are trustworthy",
+"You make me feel lucky",
+"You are caring",
+"You are talented",
+"You make people happy",
+"You never give up",
+"You are inspiring",
+"You are wonderful",
+"You are lovable",
+"You are cool",
+"You are fun",
+"You are positive",
+"You are unique",
+"You are humble",
+"You are thoughtful",
+"You are positive energy",
+"You make everything better",
+"You are helpful",
+"You are special",
+"You are one of a kind",
+"You are unforgettable",
+"You are awesome",
+"You are kind-hearted",
+"You are precious",
+"You are always honest with me"
+
+]
+
+
+function startSurprise(){
+
+showSection("loadingSection")
+
+setTimeout(function(){
+
+showSection("titleSection")
+
+},3000)
+
+}
+
+
+function showCards(){
+
+showSection("cardsSection")
+
+var container=document.getElementById("cards")
+
+reasons.forEach(function(r,i){
+
+var card=document.createElement("div")
+
+card.className="card"
+
+card.innerHTML=
+'<div class="inner">'+
+'<div class="front">Reason '+(i+1)+'</div>'+
+'<div class="back">'+r+'</div>'+
+'</div>'
+
+container.appendChild(card)
+
+})
+
+}
+
+
+function showFinal(){
+
+showSection("final")
+
+}
+
+
+function showSection(id){
+
+document.querySelectorAll(".section").forEach(function(sec){
+
+sec.classList.remove("active")
+
+})
+
+document.getElementById(id).classList.add("active")
+
+}
+
+</script>
+
+</body>
+</html>
